@@ -1,88 +1,122 @@
-# Linux Helper Tool GUI
+# Linux Helper Tool
 
-Простая полезная утилита для Linux с графическим интерфейсом и CLI.
+Полезная GUI-утилита для Linux, написанная на Python.
 
-## Что умеет
+Программа умеет:
 
-- показывает информацию о системе;
-- показывает публичный IP;
-- показывает свободное место на диске;
-- делает тест скорости чтения диска;
-- блокирует IP через `iptables`;
-- запускается как обычное приложение через `linux-helper-gui`.
+* показывать информацию о системе;
+* показывать публичный IP;
+* проверять использование диска;
+* делать тест скорости чтения диска;
+* блокировать IP через iptables.
 
-## Установка на Linux
+---
 
-### 1. Установить нужные пакеты
+# Установка
+
+Сначала войти в root:
 
 ```bash
-sudo apt update
-sudo apt install -y python3 python3-tk git iptables
+su
 ```
 
-Если ты уже root, пиши без `sudo`:
+Установить зависимости:
 
 ```bash
 apt update
-apt install -y python3 python3-tk git iptables
+apt install python3 python3-tk git -y
 ```
 
-### 2. Скачать проект
+Выйти из root:
+
+```bash
+exit
+```
+
+---
+
+# Скачивание проекта
 
 ```bash
 git clone https://github.com/qqwe1122/linux-helper-tool.git
+```
+
+Перейти в папку проекта:
+
+```bash
 cd linux-helper-tool
 ```
 
-### 3. Сделать запуск
+Выдать права:
 
 ```bash
-chmod +x install.sh linux-helper linux-helper-gui
-./install.sh
+chmod +x linux-helper-gui
 ```
 
-## Запуск GUI
+---
 
-Самый надежный запуск из папки проекта:
+# Запуск программы
 
 ```bash
 ./linux-helper-gui
 ```
 
-Если установка прошла нормально, можно запускать так:
+---
 
-```bash
-linux-helper-gui
+# Возможности программы
+
+## System info
+
+Показывает:
+
+* hostname;
+* версию Linux;
+* архитектуру;
+* RAM;
+* информацию о диске.
+
+## Public IP
+
+Показывает внешний IP адрес.
+
+## Disk usage
+
+Показывает использование диска.
+
+## Read speed test
+
+Делает benchmark скорости чтения диска.
+
+## Block IP
+
+Блокирует IP через iptables.
+
+---
+
+# Структура проекта
+
+```text
+linux-helper-tool/
+├── linux_helper/
+│   ├── gui.py
+│   ├── cli.py
+│   └── __init__.py
+├── linux-helper-gui
+├── README.md
+└── tests/
 ```
 
-## Запуск CLI
+---
 
-```bash
-./linux-helper info
-./linux-helper ip
-./linux-helper disk
-./linux-helper read-speed
-```
+# Используемые технологии
 
-Блокировка IP:
+* Python 3
+* Tkinter
+* Linux shell commands
+* iptables
 
-```bash
-sudo ./linux-helper block-ip 1.2.3.4
-```
+---
 
-Если ты root:
+# Автор
 
-```bash
-./linux-helper block-ip 1.2.3.4
-```
-
-## Тестирование
-
-```bash
-python3 -m unittest discover
-```
-
-## Важно
-
-В этой версии нет `pip install -e .`, `pyproject.toml`, `venv` и сложной сборки.  
-Проект запускается напрямую через Python, поэтому установка проще и надежнее.
+Учебный проект Linux Utility.
